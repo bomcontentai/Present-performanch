@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf7f2">
+<title>Sales Support · Present 2026–2027</title>
+<style>
+:root{
+  --bg:#fbf7f2;
+  --panel:#fffdf9;
+  --ink:#2b3042;
+  --muted:#666e85;
+  --line:#ece4dc;
+  --mint:#bfe8dc;
+  --peach:#f9d2be;
+  --rose:#f4c6d7;
+  --butter:#f8e5a6;
+  --sky:#c5def7;
+  --lavender:#d8ccf4;
+  --shadow:0 10px 24px rgba(68,60,78,.07), inset 0 1px 0 rgba(255,255,255,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(244,198,215,.45), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(197,222,247,.5), transparent 36%),
+    radial-gradient(circle at 82% 85%, rgba(191,232,220,.45), transparent 38%),
+    radial-gradient(circle at 20% 88%, rgba(248,229,166,.45), transparent 36%),
+    var(--bg);
+  color:var(--ink);
+  font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.top{
+  height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5vw;
+  background:rgba(255,253,249,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  position:sticky;top:0;z-index:20;
+}
+.brand{
+  color:var(--ink);
+  font-weight:800;
+  letter-spacing:.04em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.rainbow-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:conic-gradient(#f4c6d7,#f9d2be,#f8e5a6,#bfe8dc,#c5def7,#d8ccf4,#f4c6d7);
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.brand span{color:#5c6bc0}
+.btn{
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:9px 16px;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:#cbbfe8}
+.btn:disabled{cursor:not-allowed}
+.btn.primary{
+  background:linear-gradient(135deg,#c5def7,#d8ccf4);
+  border-color:#c9bce9;
+  color:#262c40;
+  font-weight:700;
+}
+.wrap{width:min(1140px,90vw);margin:auto}
+.screen{display:none;min-height:calc(100vh - 122px);padding:42px 0 88px}
+.screen.active{display:block;animation:fadeIn .26s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.eyebrow{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--rose),var(--butter),var(--mint),var(--sky));
+  color:#2e3448;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  margin-bottom:14px;
+}
+.title{font-size:clamp(28px,4vw,42px);margin:0 0 12px;line-height:1.22;font-weight:800}
+.title em{
+  font-style:normal;
+  background:linear-gradient(90deg,#6c63ff,#d46a92,#2e9e89);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.intro{color:var(--muted);font-size:16px;line-height:1.65;max-width:680px;margin:0 0 34px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px}
+.card{
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:24px;
+  color:var(--ink);
+  box-shadow:var(--shadow);
+  transition:.22s;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;inset:0 0 auto 0;height:8px;
+  background:var(--strip,var(--sky));
+}
+.card:nth-child(4n+1){--strip:linear-gradient(90deg,#f4c6d7,#f9d2be)}
+.card:nth-child(4n+2){--strip:linear-gradient(90deg,#f8e5a6,#bfe8dc)}
+.card:nth-child(4n+3){--strip:linear-gradient(90deg,#bfe8dc,#c5def7)}
+.card:nth-child(4n+4){--strip:linear-gradient(90deg,#c5def7,#d8ccf4)}
+.card:hover{transform:translateY(-4px);border-color:#d5c9ee}
+.card small{color:#6a708a;font-size:11px;font-weight:700;letter-spacing:.06em}
+.card h3{margin:0;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;flex:1}
+.card .open{color:#485999;font-size:13px;font-weight:700;margin-top:8px}
+
+/* Showcase สำหรับหน้า ผลงานปี 2026 */
+.showcase-hero{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  margin-bottom:26px;
+}
+.showcase-hero img{
+  width:100%;
+  display:block;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#f2ece6;
+  cursor:zoom-in;
+}
+.showcase-foot{
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--muted);
+}
+.showcase-foot a{color:#485999;font-weight:700;text-decoration:none}
+.showcase-foot a:hover{text-decoration:underline}
+
+.ref-section-label{
+  font-size:13px;
+  font-weight:700;
+  color:#485999;
+  margin:0 0 12px;
+}
+.mini-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+@media(max-width:780px){.mini-grid{grid-template-columns:1fr}}
+.mini-card{
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px 18px;
+  color:var(--ink);
+  box-shadow:var(--shadow);
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  position:relative;
+  overflow:hidden;
+}
+.mini-card::before{
+  content:"";
+  position:absolute;inset:0 0 auto 0;height:5px;
+  background:var(--strip,var(--sky));
+}
+.mini-card:nth-child(1){--strip:linear-gradient(90deg,#f4c6d7,#f9d2be)}
+.mini-card:nth-child(2){--strip:linear-gradient(90deg,#f8e5a6,#bfe8dc)}
+.mini-card:nth-child(3){--strip:linear-gradient(90deg,#c5def7,#d8ccf4)}
+.mini-card:hover{transform:translateY(-2px);border-color:#cbbfe8}
+.mini-card small{color:#6a708a;font-size:10px;font-weight:700;letter-spacing:.06em}
+.mini-card strong{font-size:15px;color:var(--ink)}
+.mini-card span{font-size:12px;color:#485999;font-weight:700;margin-top:2px}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+.toolbar-right{display:flex;gap:8px}
+.counter{color:var(--muted);font-size:13px;font-weight:600}
+
+.detail-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px}
+.number{
+  min-width:64px;height:64px;border-radius:20px;
+  display:grid;place-items:center;
+  font-size:24px;font-weight:800;color:#2e3448;
+  background:linear-gradient(135deg,var(--peach),var(--lavender));
+  box-shadow:var(--shadow);
+  flex-shrink:0;
+}
+.sub{color:var(--muted);font-size:16px;margin:0}
+
+.columns{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+@media(max-width:860px){.columns{grid-template-columns:1fr}}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:24px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.panel h3{margin:0 0 10px;font-size:16px;color:#465387}
+.panel p{margin:0 0 14px;line-height:1.7;color:var(--ink)}
+.panel ul{margin:0;padding-left:20px;line-height:1.75;color:var(--muted)}
+
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.metric{
+  border-radius:20px;
+  padding:16px 12px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:var(--shadow);
+}
+.metric:nth-child(1){background:var(--mint)}
+.metric:nth-child(2){background:var(--peach)}
+.metric:nth-child(3){background:var(--lavender)}
+.metric b{display:block;font-size:17px;color:#252a3b;margin-bottom:4px}
+.metric span{font-size:12px;color:#495069;font-weight:600}
+
+.callout{
+  background:linear-gradient(135deg,rgba(197,222,247,.55),rgba(244,198,215,.45));
+  border:1px solid var(--line);
+  border-left:5px solid #8a79c9;
+  padding:16px 18px;
+  border-radius:18px;
+  font-size:14px;line-height:1.65;color:#2c3246;
+  box-shadow:var(--shadow);
+}
+
+.image-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.image-box img{
+  width:100%;display:block;aspect-ratio:16/9;object-fit:cover;
+  background:#f2ece6;cursor:zoom-in;
+}
+.image-foot{
+  padding:12px 16px;
+  font-size:12px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.image-foot a{color:#485999;font-weight:700;text-decoration:none}
+.image-foot a:hover{text-decoration:underline}
+
+.lightbox{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(28,32,48,.78);
+  backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1160px,94vw);max-height:84vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lightbox-close{
+  position:fixed;top:20px;right:24px;
+  border:none;border-radius:999px;padding:10px 16px;
+  background:#fffdf9;color:#2b3042;font-weight:700;
+}
+
+.footer{
+  position:fixed;bottom:0;left:0;right:0;height:56px;
+  background:rgba(255,253,249,.9);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;gap:16px;font-size:12px;color:var(--muted);
+  z-index:15;
+}
+.progress{flex:1;max-width:240px;height:7px;background:#ece4dc;border-radius:999px;overflow:hidden}
+.progress span{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#f4c6d7,#f8e5a6,#bfe8dc,#c5def7,#d8ccf4);
+  transition:.3s;
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="rainbow-dot"></span>SALES <span>SUPPORT</span> · 2026–2027</div>
+  <div class="actions">
+    <button class="btn" id="homeButton" type="button">หน้าเลือกเรื่อง</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="screen active hero" id="homeScreen">
+    <div class="eyebrow">YEAR IN REVIEW · 2026</div>
+    <h1 class="title">จากข้อมูลที่กระจัดกระจาย<br>สู่การ <em>มองเห็นและลงมือทำ</em></h1>
+    <p class="intro">บทบาท Sales Support (ทีม Sales 10 คน) ที่ช่วยให้ทีมเห็นภาพยอดขาย ติดตามงานได้ทันเวลา และพัฒนาระบบให้ตอบโจทย์ผู้ใช้งาน</p>
+    <div class="grid" id="topicCards"></div>
+  </section>
+
+  <section class="screen" id="groupScreen">
+    <div class="toolbar">
+      <button class="btn" id="groupsHomeButton" type="button">← หัวข้อหลัก</button>
+      <span></span><span></span>
+    </div>
+    <div class="eyebrow" id="groupTag"></div>
+    <h1 class="title" id="groupTitle"></h1>
+    <p class="intro" id="groupIntro"></p>
+    <div id="groupBody"></div>
+  </section>
+
+  <section class="screen" id="detailScreen">
+    <div class="toolbar">
+      <button class="btn" id="backButton" type="button">← กลับไปหัวข้อย่อย</button>
+      <span class="counter" id="counter"></span>
+      <div class="toolbar-right">
+        <button class="btn" id="prevButton" type="button">← ก่อนหน้า</button>
+        <button class="btn primary" id="nextButton" type="button">ถัดไป →</button>
+      </div>
+    </div>
+    <div id="detailContent"></div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lightboxClose" type="button">ปิด ✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<footer class="footer">
+  <div class="progress"><span id="progressBar"></span></div>
+  <span class="hint">กด ← → เพื่อเปลี่ยนหน้า · คลิกรูปเพื่อขยาย</span>
+  <span class="hint" id="pageCount"></span>
+</footer>
+
+<script>
+const IMAGES = {
+  dashboard:   'https://drive.google.com/thumbnail?id=1H8JaAwtpUytgOEEIi-yc8Nv2QVYBU5GP&sz=w1920',
+  overdue:     'https://drive.google.com/thumbnail?id=1gB27KqmnhygJRu-FRiGd2u3YEhxqovcc&sz=w1920',
+  workhub:     'https://drive.google.com/thumbnail?id=1mlqz1xCU13AXSfK5flbPEz4xlFqiQBjc&sz=w1920',
+  impact:      'https://drive.google.com/thumbnail?id=1ieUhhbs0DkqA9fWjgFyRzCJPUCsbAG1w&sz=w1920',
+  plan2027:    'https://drive.google.com/thumbnail?id=1wPdFqn_GN_x22nXx8NcaaekdbOJMjJpS&sz=w1920',
+  opportunity: 'https://drive.google.com/thumbnail?id=1LzOamkGCO0FLPUKou9erPlEoTIofV5DM&sz=w1920',
+  support:     'https://drive.google.com/thumbnail?id=1Z0WjM6VNNaCnY7BbALB4B2hVCtWwDuwi&sz=w1920'
+};
+
+const PAGES = [
+  {key:'dashboard',tag:'2026 · DASHBOARD',title:'Dashboard ยอดขาย',summary:'เริ่มต้นสร้างภาพรวม เพื่อให้ทีมเห็นทิศทางและแนวโน้มยอดขาย',body:'ก่อนหน้านี้ยังไม่มี Dashboard สำหรับดูภาพรวมยอดขาย จึงเริ่มพัฒนาด้วย Power BI ให้บริษัทเริ่มเห็นภาพรวม ทิศทาง และแนวโน้มของข้อมูล โดยตั้งแต่เดือนพฤษภาคมถึงธันวาคม 2026 ยอดขายรายเดือนสูงกว่าเดือนเดียวกันของปี 2025 ทุกเดือน',bullets:['สร้าง Dashboard ภาพรวมยอดขายด้วย Power BI','ติดตามทิศทางและแนวโน้มของตัวเลข (ทีม Sales 10 คน)','ตั้งแต่เดือนพฤษภาคม ยอดขายรายเดือนสูงกว่าปีก่อนทุกเดือนจนถึงสิ้นปี'],metrics:[['160 ล้านบาท','ยอดขายปี 2026'],['130 ล้านบาท','ยอดขายปี 2025'],['+23.1%','เติบโต (+30 ล้าน)']],takeaway:'Dashboard ช่วยให้ทีมเห็นภาพและติดตามทิศทางยอดขายได้ต่อเนื่อง',label:'Dashboard ยอดขาย'},
+  {key:'overdue',tag:'2026 · AUTOMATION',title:'ระบบแจ้งเตือน Overdue',summary:'คัดกรองงานที่เกินกำหนด แล้วส่งแจ้งเตือนใน MS Teams ทุกเช้า',body:'นำข้อมูลมาจัดการด้วย Power Query เพื่อค้นหารายการที่เกินกำหนดหรือเสี่ยงหลุดการติดตาม แล้วส่งเตือนให้ทีมเห็นรายการที่ควรจัดการ',bullets:['คัดกรองและจัดระเบียบข้อมูลด้วย Power Query','ค้นหารายการที่เกินกำหนดหรือควรติดตามต่อ','ส่งการแจ้งเตือนไปยัง MS Teams ทุกเช้า'],metrics:[['คัดกรอง','จัดข้อมูลให้เห็นรายการติดตาม'],['แจ้งเตือน','ส่งรายการให้ทีมรับทราบ'],['ติดตามต่อ','ช่วยให้เริ่มวันอย่างมีลำดับ']],takeaway:'มีจุดเตือนให้กลับไปติดตามงาน ลดการพึ่งพาการไล่ตรวจรายการด้วยตัวเอง',label:'ระบบแจ้งเตือน Overdue'},
+  {key:'workhub',tag:'2026 · WORKHUB',title:'ร่วมพัฒนาระบบ Workhub',summary:'ช่วยเชื่อม Requirement ของผู้ใช้เข้ากับระบบ Activity และ Module ต่าง ๆ',body:'มีส่วนร่วมพัฒนา Workhub โดยหัวหน้าดูแลภาพรวม ใช้ Claude ช่วยเขียนระบบ และรับผิดชอบช่วยเก็บ Requirement เขียน Prompt ตรวจสอบ และทดสอบการทำงาน',bullets:['Module ขอราคาสินค้า และบันทึกการเข้าพบลูกค้า','บันทึกการติดต่อทางโทรศัพท์ อีเมล และ LINE','ขอ Engineer ช่วยทำโมเดลประกอบสินค้า หรือสนับสนุนงานขาย','เปิดงานของฝ่ายการตลาดเพื่อจัดทำสื่อ และระบบ Ticket'],metrics:[['รับ Requirement','รับโจทย์จากผู้ใช้'],['เขียน Prompt','เรียบเรียงแนวทางแก้ปัญหา'],['ทดสอบระบบ','ตรวจการทำงานตามโจทย์']],takeaway:'ช่วยให้โจทย์จากผู้ใช้ถูกนำไปพัฒนาเป็นฟังก์ชันที่ใช้งานได้จริง',label:'ระบบ Workhub'},
+  {key:'plan2027',tag:'2027 · AUTOMATION',title:'ทำข้อมูลและรายงานให้เป็นอัตโนมัติ',summary:'ต่อยอด Dashboard และระบบแจ้งเตือนให้ทำงานออนไลน์และอัปเดตข้อมูลเอง',body:'ปัจจุบันการหมุนข้อมูลและดาวน์โหลดข้อมูลตั้งต้นยังต้องทำด้วยมือ จึงอยากผสานเครื่องมือ AI, Python และ API เพื่อทำขั้นตอนเหล่านี้ให้เป็นระบบอัตโนมัติมากขึ้น',bullets:['ทำ Dashboard และระบบแจ้งเตือนให้ทำงานออนไลน์','ศึกษาการดึงและอัปเดตข้อมูลอัตโนมัติด้วย Python และ API','ลดงานดาวน์โหลดและเตรียมข้อมูลด้วยมือ'],metrics:[['Online','เข้าถึงรายงานได้ต่อเนื่อง'],['Automatic','อัปเดตข้อมูลตามรอบ'],['Less manual','ลดขั้นตอนเตรียมข้อมูล']],takeaway:'เริ่มทดลองกับแหล่งข้อมูลและกระบวนการจริง วัดผลก่อนขยายการใช้งาน',label:'แผน Automation ปี 2027'},
+  {key:'opportunity',tag:'2027 · SALES OPPORTUNITY',title:'ชี้โอกาสช่วยเซลปิดยอด',summary:'เชื่อมยอดขายเป้าหมายกับสินค้าคงคลัง เพื่อช่วยหาโอกาสนำเสนอสินค้า',body:'พัฒนาแนวคิดดึงข้อมูลสินค้าที่มีในสต็อกมาเทียบกับเป้าหมายหรือโอกาสการขาย เพื่อช่วยให้เซลเลือกสินค้าไปเชียร์ขายหรือเร่งปิดยอดจองได้',bullets:['ดูสินค้าที่มีในสต็อก','เชื่อมข้อมูลกับโอกาสและเป้าหมายของเซล','สรุปสินค้าที่น่าหยิบไปเสนอขายหรือเร่งจอง'],metrics:[['Stock','สินค้าที่พร้อมขาย'],['Target','เป้าหมายของเซล'],['Opportunity','รายการที่น่าติดตาม']],takeaway:'แนวคิดนี้เป็นแผนพัฒนาต่อ โดยเริ่มจากการทดลองกับข้อมูลที่เกี่ยวข้อง',label:'Sales Opportunity ปี 2027'},
+  {key:'impact',tag:'RESULT · DASHBOARD',title:'Dashboard ทำให้เห็นแนวโน้มยอดขาย',summary:'มีภาพรวมและข้อมูลเทียบช่วงเวลาให้ทีมใช้ติดตาม',body:'ตั้งแต่เริ่มทำ Dashboard บริษัทมีเครื่องมือมองภาพรวม ทิศทาง และแนวโน้มของยอดขาย โดยข้อมูลรายเดือนตั้งแต่เดือนพฤษภาคมสูงกว่าเดือนเดียวกันของปีก่อนทุกเดือนจนถึงสิ้นปี',bullets:['มียอดขายรวมปี 2026 จำนวน 160 ล้านบาท (ทีม Sales 10 คน)','เทียบกับยอดขายรวมปี 2025 จำนวน 130 ล้านบาท','Dashboard ช่วยติดตามผลและเห็นแนวโน้มได้ชัดขึ้น'],metrics:[['160 ล้านบาท','ยอดขายปี 2026'],['130 ล้านบาท','ยอดขายปี 2025'],['+23.1%','เพิ่มขึ้น YoY']],takeaway:'Dashboard เป็นเครื่องมือช่วยมองเห็นและติดตามผล ไม่ได้สรุปว่าเป็นสาเหตุเดียวที่ทำให้ยอดขายเพิ่ม',label:'ผลลัพธ์ Dashboard'},
+  {key:'workhub',tag:'RESULT · WORKHUB',title:'ร่วมพัฒนาระบบ Workhub',summary:'ช่วยให้ความต้องการจากผู้ใช้กลายเป็นฟังก์ชันในระบบ',body:'ร่วมรับ Requirement เขียน Prompt ประสานแนวทางแก้ไข และตรวจทดสอบการทำงานตลอดการพัฒนา โดยหัวหน้าดูแลภาพรวม',bullets:['ช่วยเก็บ Requirement จาก User','ร่วมพัฒนา Module สำหรับงานหลายประเภท','ตรวจสอบการทำงานกับโจทย์ที่ได้รับ'],metrics:[['Requirement','รวบรวมโจทย์'],['Prompt','สื่อสารแนวทาง'],['Testing','ตรวจการทำงาน']],takeaway:'เป็นผลงานการร่วมพัฒนาระบบ โดยรับผิดชอบด้าน Requirement และการตรวจสอบ',label:'ผลงาน Workhub'},
+  {key:'overdue',tag:'RESULT · AUTOMATION',title:'ระบบ Automation ช่วยเตือน',summary:'ช่วยให้ทีมเห็นงาน Overdue ที่ควรติดตาม',body:'ระบบใช้การคัดกรองข้อมูลและการแจ้งเตือนเพื่อช่วยให้รายการที่เกินกำหนดปรากฏต่อผู้เกี่ยวข้องอย่างสม่ำเสมอ',bullets:['คัดกรองรายการงานด้วย Power Query','ช่วยค้นหางานที่หลุดหรือเสี่ยงหลุดการติดตาม','แจ้งรายการไปยัง MS Teams ในตอนเช้า'],metrics:[['Filter','คัดกรองรายการ'],['Alert','ส่งการแจ้งเตือน'],['Follow-up','ช่วยติดตามงานต่อ']],takeaway:'Automation ช่วยเพิ่มจุดเตือนให้ทีมกลับไปจัดการงานตามความเหมาะสม',label:'ผลงาน Automation'},
+  {key:'support',tag:'SUPPORT · COMPANY',title:'สิ่งที่อยากได้รับการสนับสนุน',summary:'ขอบคุณสำหรับเครื่องมือและโอกาสเรียนรู้ที่บริษัทสนับสนุน',body:'ได้รับคอมพิวเตอร์สำหรับทำงาน โอกาสทดลองใช้ Claude และการอบรม Copilot AI อยากนำสิ่งที่เรียนรู้ไปต่อยอดกับโจทย์จริงของทีม',bullets:['การเข้าถึงข้อมูลและ API ที่จำเป็นอย่างเหมาะสม','ผู้ประสานงานจากทีม Sales และ IT เพื่อร่วมกำหนดโจทย์และทดสอบ','เวลาและพื้นที่ทดลองโครงการนำร่อง พร้อมเกณฑ์วัดผล'],metrics:[['ข้อมูล','แหล่งข้อมูลและ API'],['ทีมร่วมมือ','ช่วยกำหนดโจทย์และทดสอบ'],['พื้นที่ทดลอง','วัดผลก่อนขยายการใช้งาน']],takeaway:'อยากต่อยอดความรู้ด้วยโอกาสเชื่อมข้อมูล ทดลองแนวทาง และวัดผลร่วมกับทีม',label:'การสนับสนุนเพื่อทดลองโครงการ'}
+];
+
+const GROUPS = [
+  {tag:'PART 01 · 2026 DEVELOPMENT',title:'สิ่งที่พัฒนาในปี 2026',summary:'เริ่มจากการสร้างภาพรวมยอดขาย เพิ่มระบบช่วยติดตาม และร่วมพัฒนา Workhub',items:[0,1,2]},
+  {tag:'PART 02 · 2027 PLAN',title:'สิ่งที่จะทำต่อในปี 2027',summary:'ต่อยอดระบบเดิมให้ทำงานออนไลน์ อัปเดตข้อมูลอัตโนมัติ และช่วยชี้โอกาสการขาย',items:[3,4]},
+  {
+    tag:'PART 03 · 2026 RESULTS',
+    title:'ผลงานปี 2026',
+    summary:'ภาพรวมผลงานเด่นประจำปี 2026 คลิกดูรายละเอียดย้อนกลับไปที่สิ่งที่พัฒนาได้ด้านล่าง',
+    showcaseImage: IMAGES.impact,
+    showcaseLabel: 'สรุปผลงานเด่น Sales Support ประจำปี 2026',
+    devLinks: [0, 1, 2]
+  },
+  {
+    tag:'PART 04 · SUPPORT',
+    title:'สิ่งที่อยากได้รับการสนับสนุน',
+    summary:'ต่อยอดเครื่องมือและโอกาสเรียนรู้ที่บริษัทมีให้แล้ว ไปสู่การทดลองกับโจทย์จริง',
+    items:[8],
+    directPage: 8
+  }
+];
+
+const $ = s => document.querySelector(s);
+const home = $('#homeScreen'), groupScreen = $('#groupScreen'), detail = $('#detailScreen');
+const lightbox = $('#lightbox'), lightboxImg = $('#lightboxImg');
+let group = 0, page = 0;
+
+function setScreen(el){
+  [home, groupScreen, detail].forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function renderHome(){
+  $('#topicCards').innerHTML = GROUPS.map((g, i) => `
+    <button class="card" type="button" data-group="${i}">
+      <small>${g.tag}</small>
+      <h3>${g.title}</h3>
+      <p>${g.summary}</p>
+      <span class="open">${g.directPage != null ? 'เปิดดูรายละเอียดทันที →' : g.showcaseImage ? 'เปิดดูภาพ Present →' : 'เลือกดูเรื่องย่อย →'}</span>
+    </button>
+  `).join('');
+  $('#progressBar').style.width = '0';
+  $('#pageCount').textContent = '';
+}
+function openGroup(i){
+  group = i;
+  const g = GROUPS[i];
+  if(g.directPage != null){
+    showPage(g.directPage, i);
+    return;
+  }
+  $('#groupTag').textContent = g.tag;
+  $('#groupTitle').textContent = g.title;
+  $('#groupIntro').textContent = g.summary;
+
+  if(g.showcaseImage){
+    $('#groupBody').innerHTML = `
+      <div class="showcase-hero">
+        <img id="showcaseImg" src="${g.showcaseImage}" alt="${g.showcaseLabel}">
+        <div class="showcase-foot">
+          <span>${g.showcaseLabel}</span>
+          <a href="${g.showcaseImage}" target="_blank" rel="noopener">เปิดภาพเต็มในแท็บใหม่ ↗</a>
+        </div>
+      </div>
+      <div class="ref-section-label">โยงกลับไปดูรายละเอียดใน “สิ่งที่พัฒนาในปี 2026”</div>
+      <div class="mini-grid">
+        ${g.devLinks.map(n => {
+          const p = PAGES[n];
+          return `
+            <button class="mini-card" type="button" data-subpage="${n}" data-from-group="0">
+              <small>${p.tag}</small>
+              <strong>${p.title}</strong>
+              <span>เปิดดูในสิ่งที่พัฒนาปี 2026 →</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+    $('#showcaseImg').onclick = () => {
+      lightboxImg.src = g.showcaseImage;
+      lightboxImg.alt = g.showcaseLabel;
+      lightbox.classList.add('open');
+    };
+  } else {
+    $('#groupBody').innerHTML = `
+      <div class="grid">
+        ${g.items.map(n => {
+          const p = PAGES[n];
+          return `
+            <button class="card" type="button" data-subpage="${n}">
+              <small>${p.tag}</small>
+              <h3>${p.title}</h3>
+              <p>${p.summary}</p>
+              <span class="open">เปิดดูรายละเอียดและรูป →</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+  $('#progressBar').style.width = '0';
+  $('#pageCount').textContent = '';
+  setScreen(groupScreen);
+}
+function showPage(i, sourceGroup = group){
+  group = sourceGroup;
+  const g = GROUPS[group];
+  const isDirect = g?.directPage != null;
+  const list = g?.items || PAGES.map((_, idx) => idx);
+  page = Math.max(0, Math.min(i, PAGES.length - 1));
+  const p = PAGES[page], url = IMAGES[p.key] || '';
+  $('#backButton').textContent = isDirect ? '← หน้าเลือกเรื่อง' : '← กลับไปหัวข้อย่อย';
+  $('#counter').textContent = isDirect ? p.tag : `หน้า ${page + 1} · ${p.tag}`;
+  $('#prevButton').disabled = isDirect || page === 0;
+  $('#prevButton').style.opacity = (isDirect || page === 0) ? '.45' : '1';
+  const pos = list.indexOf(page);
+  const isLastInGroup = isDirect || pos === list.length - 1;
+  $('#nextButton').textContent = isDirect ? 'กลับหน้าเลือกเรื่อง ✓' : isLastInGroup ? 'กลับหัวข้อย่อย ✓' : 'ถัดไป →';
+  $('#detailContent').innerHTML = `
+    <div class="detail-head">
+      <div class="number">${String(page + 1).padStart(2, '0')}</div>
+      <div>
+        <div class="eyebrow">${p.tag}</div>
+        <h1 class="title">${p.title}</h1>
+        <p class="sub">${p.summary}</p>
+      </div>
+    </div>
+    <div class="columns">
+      <div>
+        <article class="panel">
+          <h3>เนื้อหา</h3>
+          <p>${p.body}</p>
+          <ul>${p.bullets.map(x => `<li>${x}</li>`).join('')}</ul>
+        </article>
+        <div class="metrics">${p.metrics.map(x => `<div class="metric"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+        <div class="callout">${p.takeaway}</div>
+      </div>
+      <div class="image-box">
+        <img id="detailImg" src="${url}" alt="${p.label}">
+        <div class="image-foot">
+          <span>${p.label}</span>
+          <a href="${url}" target="_blank" rel="noopener">เปิดภาพเต็มในแท็บใหม่ ↗</a>
+        </div>
+      </div>
+    </div>`;
+  $('#detailImg').onclick = () => {
+    lightboxImg.src = url;
+    lightboxImg.alt = p.label;
+    lightbox.classList.add('open');
+  };
+  $('#progressBar').style.width = `${((Math.max(pos, 0) + 1) / list.length) * 100}%`;
+  $('#pageCount').textContent = `${Math.max(pos, 0) + 1} / ${list.length}`;
+  setScreen(detail);
+}
+
+document.addEventListener('click', e => {
+  const gBtn = e.target.closest('[data-group]');
+  if(gBtn){ openGroup(+gBtn.dataset.group); return; }
+  const sBtn = e.target.closest('[data-subpage]');
+  if(sBtn){
+    const fromGroup = sBtn.dataset.fromGroup != null ? +sBtn.dataset.fromGroup : group;
+    showPage(+sBtn.dataset.subpage, fromGroup);
+    return;
+  }
+});
+$('#homeButton').onclick = () => { renderHome(); setScreen(home); };
+$('#groupsHomeButton').onclick = () => { renderHome(); setScreen(home); };
+$('#backButton').onclick = () => {
+  if(GROUPS[group]?.directPage != null){ renderHome(); setScreen(home); return; }
+  openGroup(group);
+};
+$('#prevButton').onclick = () => {
+  if(GROUPS[group]?.directPage != null){ renderHome(); setScreen(home); return; }
+  const list = GROUPS[group]?.items || [page];
+  const pos = list.indexOf(page);
+  if(pos > 0) showPage(list[pos - 1], group);
+  else openGroup(group);
+};
+$('#nextButton').onclick = () => {
+  if(GROUPS[group]?.directPage != null){ renderHome(); setScreen(home); return; }
+  const list = GROUPS[group]?.items || [page];
+  const pos = list.indexOf(page);
+  if(pos >= 0 && pos < list.length - 1) showPage(list[pos + 1], group);
+  else openGroup(group);
+};
+$('#lightboxClose').onclick = () => lightbox.classList.remove('open');
+lightbox.onclick = e => { if(e.target === lightbox) lightbox.classList.remove('open'); };
+document.addEventListener('keydown', e => {
+  if(lightbox.classList.contains('open') && e.key === 'Escape'){ lightbox.classList.remove('open'); return; }
+  if(!detail.classList.contains('active')) return;
+  if(e.key === 'ArrowLeft') $('#prevButton').click();
+  if(e.key === 'ArrowRight') $('#nextButton').click();
+});
+
+renderHome();
+</script>
+</body>
+</html>
